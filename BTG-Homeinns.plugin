@@ -1,11 +1,14 @@
-#!name = 首旅如家去广告与净化
+#!name = 首旅如家去广告
 #!desc = 移除弹窗广告 移除如盒商城弹窗、首页顶部营销轮播、腰部跨界推广横幅、酒店列表榜单插卡、酒店详情周边软广/房型横幅、我的页生活卡广告与下拉二楼及第三方统计埋点
 #!author = 杏九
 #!homepage = https://t.me/XinG9102
-#!icon = 
+#!icon = https://raw.githubusercontent.com/xingjiu29/BTG-Homeinns/main/BTG%20Homeinns.jpg
 #!tag = 去广告
+#!loon_version = 3.5.3(1014)
 
 [Argument]
+homeServices = switch, true, tag = 首页-金刚位, desc = 隐藏首页「任务中心 / 会员商城 / 电竞酒店 / 商旅客户 / 高星酒店 / 更多」金刚位
+homeMemberRights = switch, true, tag = 首页-如会员权益, desc = 隐藏首页「如LIFE俱乐部·如会员（会员月月领 / 商城兑好礼 / 邀请特权）」板块
 homeNewUserGift = switch, true, tag = 首页-新人礼包, desc = 隐藏首页腰部「新人礼包」横幅（同接口其他跨界推广始终拦截）
 homeSaleRecommend = switch, true, tag = 首页-优惠推荐, desc = 隐藏首页「优惠推荐 / 团购套餐」板块
 homeCommunity = switch, true, tag = 首页-旅行研究所, desc = 隐藏首页「旅行研究所（出行攻略/焕新好店/会员体验）」瀑布流
@@ -33,11 +36,14 @@ DOMAIN-SUFFIX, bthhotels.com, DIRECT
 ^https?:\/\/app\.homeinns\.com\/api\/v5\/splashes\/top_brand(?:\?|$) mock-response-body data-type=text data={"result":"查询成功","result_code":0,"data":[]} status-code=200 header="Content-Type: application/json; charset=utf-8"
 ^https?:\/\/app\.homeinns\.com\/api\/v6\/index_service_badges(?:\?|$) mock-response-body data-type=text data={"result":"获取首页金刚位角标成功","result_code":0,"data":{"badges":{},"require_fresh_codes":[]}} status-code=200 header="Content-Type: application/json; charset=utf-8"
 ^https?:\/\/shop\.bthhotels\.com\/apiapplets\/marketing\/getPopUpSettingH5(?:\?|$) mock-response-body data-type=text data={"code":0,"msg":"success","data":[]} status-code=200 header="Content-Type: application/json; charset=utf-8"
+^https?:\/\/shop\.bthhotels\.com\/apiapplets\/customer\/coupon\/queryFreshCustomerCouponInfo(?:\?|$) mock-response-body data-type=text data={"code":0,"msg":"success","data":{"hasRemind":1,"couponCodes":[]}} status-code=200 header="Content-Type: application/json; charset=utf-8"
+^https?:\/\/shop\.bthhotels\.com\/apiapplets\/customer\/coupon\/remindCouponMessage(?:\?|$) mock-response-body data-type=text data={"code":0,"msg":"success","data":true} status-code=200 header="Content-Type: application/json; charset=utf-8"
+^https?:\/\/shop\.bthhotels\.com\/apiapplets\/marketing\/couponActivity\/skuPage\/available(?:\?|$) mock-response-body data-type=text data={"code":0,"msg":"success","data":null} status-code=200 header="Content-Type: application/json; charset=utf-8"
 ^https?:\/\/shop\.bthhotels\.com\/apiapplets\/customer\/customer\/behavior\/addCustomerBehaviorByType(?:\?|$) mock-response-body data-type=text data={"code":0,"msg":"success","data":null} status-code=200 header="Content-Type: application/json; charset=utf-8"
 
 [Script]
 http-request ^https?:\/\/app\.homeinns\.com\/api\/v5\/index_configs\?.*version= script-path=https://raw.githubusercontent.com/xingjiu29/BTG-Homeinns/refs/heads/main/BTG-Homeinns.js, timeout=10, tag=首旅如家-清除配置304缓存
-http-response ^https?:\/\/app(?:-core)?\.homeinns\.com\/api\/(?:v5\/(?:index_configs|splashes)|v6\/indexs\/(?:new_index_v\d+|community)|v7\/club\/combine_tab(?:_v\d+)?|v8\/(?:recommend_hotels\/nearest|schedules)|v3\/(?:hotels|rooms)|v2\/hotels\/[^/?]+)(?:\?|$) script-path=https://raw.githubusercontent.com/xingjiu29/BTG-Homeinns/refs/heads/main/BTG-Homeinns.js, requires-body=true, timeout=10, tag=首旅如家-去广告与界面净化, argument={homeNewUserGift,homeSaleRecommend,homeCommunity,homeFranchise,homeBrandHall,homeBrandEndorsement,minePrivilege,mineRainbowBean,mineRuheShop,mineMemberActivity,detailMoreHotels}
+http-response ^https?:\/\/app(?:-core)?\.homeinns\.com\/api\/(?:v5\/(?:index_configs|splashes)|v6\/indexs\/(?:new_index_v\d+|community)|v7\/club\/combine_tab(?:_v\d+)?|v8\/(?:recommend_hotels\/nearest|schedules)|v3\/(?:hotels|rooms)|v2\/hotels\/[^/?]+)(?:\?|$) script-path=https://raw.githubusercontent.com/xingjiu29/BTG-Homeinns/refs/heads/main/BTG-Homeinns.js, requires-body=true, timeout=10, tag=首旅如家-去广告与界面净化, argument={homeServices,homeMemberRights,homeNewUserGift,homeSaleRecommend,homeCommunity,homeFranchise,homeBrandHall,homeBrandEndorsement,minePrivilege,mineRainbowBean,mineRuheShop,mineMemberActivity,detailMoreHotels}
 
 [MitM]
 hostname = app.homeinns.com, app-core.homeinns.com, shop.bthhotels.com
